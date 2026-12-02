@@ -35,7 +35,7 @@ static SPIClass spiAu(PB5, PA6, PA5); // MOSI, MISO, SCK (CS is a GPIO)
 
 // SCK at startup. 60 MHz is the highest rate that worked with the Teensy,
 // 80 MHz failed; the timing analysis puts the MISO limit at ~79 MHz.
-constexpr uint32_t START_SCK_MHZ = 50;
+constexpr uint32_t START_SCK_MHZ = 88;
 // The SPI kernel clock is 2 x SCK. Check the H723 datasheet (DS13313) for the
 // highest SPI123 kernel clock and SCK before raising this.
 constexpr uint32_t MAX_SCK_MHZ = 100;
