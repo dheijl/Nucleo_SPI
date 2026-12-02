@@ -62,7 +62,7 @@ void setup()
   Serial.begin(115200);
   pinMode(LED_GREEN, OUTPUT);
   pinMode(LED_YELLOW, OUTPUT);
-  pinMode(PIN_AU_DRQ, INPUT);
+  pinMode(PIN_AU_DRQ, INPUT_PULLDOWN); // idle (waiting) when the Au is not connected
   pinMode(PIN_AU_CS, OUTPUT);
   digitalWrite(PIN_AU_CS, HIGH);
   Serial.println("Nucleo_SPI: AU on SPI1");
