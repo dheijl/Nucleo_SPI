@@ -2,7 +2,7 @@
 
 The NUCLEO-H723ZG version of [Teensy_SPI](https://github.com/dheijl/Teensy_SPI):
 the SPI controller for the Alchitry Au test in
-[AlchitryAuTests/nucleo_spi](https://github.com/dheijl/AlchitryAuTests/tree/main/nucleo_spi).
+[AlchitryAuTests/nucleo_spi](https://github.com/dheijl/AlchitryAuTests/tree/main/nucleo_spi/sck_sv).
 PlatformIO, STM32duino (Arduino) framework. There's no ILI9341 display: all
 output goes to the ST-LINK virtual COM port (115200 baud).
 

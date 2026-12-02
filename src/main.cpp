@@ -148,6 +148,7 @@ static bool set_sck(uint32_t mhz)
   return ok;
 }
 
+// print the current SCK rate
 static void print_sck()
 {
   uint32_t kernel = HAL_RCCEx_GetPeriphCLKFreq(RCC_PERIPHCLK_SPI123);
@@ -155,6 +156,9 @@ static void print_sck()
   Serial.println("SCK: requested " + String(sck_mhz) + " MHz, kernel clock " + String(kernel / 1e6, 3) + " MHz / " + String(div) + " = " + String(kernel / div / 1e6, 3) + " MHz");
 }
 
+// check commands entered on serial port:
+// fxx = set new SCK frequency in MHz: f50, f60, f70 etc..
+// ? = print current SCK rate
 static void poll_commands()
 {
   static char line[16];
@@ -170,13 +174,15 @@ static void poll_commands()
     line[len] = 0;
     if (line[0] == 'f') {
       set_sck(strtoul(line + 1, nullptr, 10));
-    } else if (line[0] == '?') {
+    }
+    else if (line[0] == '?') {
       print_sck();
     }
     len = 0;
   }
 }
 
+// wait for the DRQ line from the AU
 static void wait_sdata()
 {
   Serial.println("Waiting for AU data ready");
